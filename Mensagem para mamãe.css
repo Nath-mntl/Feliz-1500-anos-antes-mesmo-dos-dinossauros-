@@ -1,0 +1,570 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Sriracha&family=Raleway&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 15px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 900;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(ellipse at 10% 15%, rgba(255,255,255,.4), transparent 35%),
+        radial-gradient(ellipse at 90% 85%, rgba(255,255,255,.3), transparent 35%),
+        linear-gradient(135deg,
+            #ffb6d9 0%,
+            #e8a6e9 35%,
+            #c49bea 65%,
+            #9274d8 100%);
+}
+
+/* Brilhos decorativos */
+body::before,
+body::after {
+    content: "✧  ·  ✦  ·  ✧  ·  ✦";
+    position: fixed;
+    color: rgba(255,255,255,.65);
+    font-size: 23px;
+    letter-spacing: 12px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    top: 12%;
+    left: 3%;
+}
+
+body::after {
+    bottom: 12%;
+    right: 3%;
+    animation-delay: 2s;
+}
+
+@keyframes brilho {
+    from { opacity: .25; transform: translateY(0); }
+    to { opacity: .9; transform: translateY(-8px); }
+}
+
+/* Flores decorativas */
+.flor-decorativa {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    font-size: clamp(35px, 6vw, 65px);
+    opacity: 0.75;
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+.flor-1 {
+    top: 5%;
+    left: 2%;
+}
+
+.flor-2 {
+    top: 8%;
+    right: 3%;
+    animation-delay: 1s;
+}
+
+.flor-3 {
+    bottom: 8%;
+    left: 4%;
+    animation-delay: 2s;
+}
+
+.flor-4 {
+    bottom: 5%;
+    right: 3%;
+    animation-delay: 1.5s;
+}
+
+
+/* TÍTULO PRINCIPAL */
+#head {
+    position: relative;
+    z-index: 2;
+
+    font-family: 'Sriracha', cursive;
+    font-size: clamp(27px, 6vw, 43px);
+    font-weight: normal;
+
+    text-align: center;
+    line-height: 1.5;
+    letter-spacing: 1px;
+
+    color: #713b91;
+    text-shadow:
+        2px 2px 0px #f6c1df,
+        3px 4px 8px rgba(113, 59, 145, 0.2);
+
+    padding: 15px 10px;
+    margin: 20px auto;
+
+    border-bottom: 2px solid rgba(173, 112, 190, 0.4);
+    max-width: 850px;
+}
+
+/* ENFEITES DO TÍTULO */
+#head::before {
+    content: "🌷  ✧";
+    display: block;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+#head::after {
+    content: "✧  🪻";
+    display: block;
+    font-size: 22px;
+    margin-top: 5px;
+}
+/* Coração */
+#heart {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    font-size: 55px;
+    margin: 10px auto 20px;
+    color: #ed4c9b;
+    text-shadow: 0 3px 8px #d98acb;
+}
+
+@keyframes Heartanim {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+}
+
+/* Cartão */
+#main {
+    position: relative;
+    display: block;
+    width: 90%;
+    max-width: 650px;
+    min-height: 250px;
+    height: auto;
+    margin: 35px auto;
+    padding: 25px 15px;
+    border: none;
+    background: transparent;
+    z-index: 1;
+    transform-origin: center;
+}
+
+@keyframes floating-card {
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(1deg);
+    }
+}
+
+/* Fundo interno do cartão */
+#design {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #fff0f8, #f0e4ff);
+    border: 2px solid #a66bc5;
+    border-radius: 18px;
+    box-shadow:
+        0 12px 25px rgba(91, 43, 125, 0.22),
+        0 4px 10px rgba(230, 120, 180, 0.18);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Mensagem */
+#txt {
+    position: relative;
+    z-index: 1;
+    margin: 15px;
+    font-size: 20px;
+    line-height: 1.7;
+    text-align: center;
+    color: #963d79;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+/* Celular */
+@media (max-width: 480px) {
+    #main {
+        width: 95%;
+        padding: 15px 8px;
+    }
+
+    #txt {
+        font-size: 17px;
+        margin: 8px;
+    }
+}
+
+/* Menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    body,
+    #main,
+    #heart,
+    .flor-decorativa,
+    body::before,
+    body::after {
+        animation: none !important;
+    }
+}
+
+/* Pop-up */
+.swal-modal {
+    background: linear-gradient(145deg, #fff0f8, #ead7ff) !important;
+    border: 2px solid #c18adf !important;
+    border-radius: 20px !important;
+    box-shadow: 0 12px 30px rgba(91, 43, 125, 0.25) !important;
+}
+
+@keyframes popup-bonito {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-7px) rotate(1deg); }
+}
+
+.swal-title {
+    color: #632b83 !important;
+}
+
+.swal-text {
+    color: #963d79 !important;
+}
+
+.swal-button {
+    background: #bd70c9 !important;
+    border-radius: 12px !important;
+}
+
+.swal-button:hover {
+    background: #963dba !important;
+}
+
+/* FOTO ESPECIAL */
+.foto-mae {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    margin: 45px auto;
+    padding: 10px;
+}
+
+.moldura {
+    width: 240px;
+    padding: 12px 12px 18px;
+    background: #fff8fc;
+    border: 2px solid #d9a6dc;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(91, 43, 125, 0.2);
+    text-align: center;
+    transform: rotate(-2deg);
+}
+
+.moldura img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.moldura p {
+    margin: 12px 0 0;
+    font-family: 'Sriracha', cursive;
+    color: #963d79;
+    font-size: 16px;
+}
+
+/* DEDICATÓRIA */
+.dedicatoria {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 20px;
+    text-align: center;
+    color: #713b91;
+}
+
+.dedicatoria p {
+    font-family: 'Sriracha', cursive;
+    font-size: 23px;
+    line-height: 1.6;
+}
+
+.enfeite {
+    font-size: 24px;
+    margin: 12px;
+}
+
+/* DESENHOS */
+.desenhos {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 35px auto;
+    font-size: 30px;
+}
+
+.desenhos span {
+    color: #a65cae;
+}
+
+/* RODAPÉ */
+.rodape {
+    position: relative;
+    z-index: 2;
+    margin-top: 45px;
+    padding: 25px 10px;
+    text-align: center;
+    color: #713b91;
+    font-family: 'Sriracha', cursive;
+    font-size: 19px;
+}
+
+.rodape p {
+    margin-top: 8px;
+    font-size: 17px;
+}
+
+/* AJUSTES PARA CELULARES */
+@media (max-width: 480px) {
+    .moldura {
+        width: 210px;
+    }
+
+    .moldura img {
+        height: 210px;
+    }
+
+    .dedicatoria p {
+        font-size: 20px;
+    }
+
+    .desenhos {
+        gap: 16px;
+        font-size: 25px;
+    }
+}
+
+/* BOLINHAS DECORATIVAS */
+body {
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,0.75) 2px, transparent 3px),
+        radial-gradient(circle, rgba(255,220,245,0.8) 3px, transparent 4px),
+        radial-gradient(circle, rgba(255,255,255,0.5) 1.5px, transparent 2.5px),
+        linear-gradient(135deg,
+            #ffb6d9 0%,
+            #e8a6e9 35%,
+            #c49bea 65%,
+            #9274d8 100%);
+
+    background-size:
+        85px 90px,
+        130px 120px,
+        55px 65px,
+        100% 100%;
+
+    background-position:
+        10px 15px,
+        45px 60px,
+        20px 35px,
+        center;
+    background-attachment: fixed;
+}
+
+/* DIVISÓRIA DECORATIVA */
+.divisoria {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    width: 85%;
+    max-width: 450px;
+    margin: 40px auto;
+
+    color: #854b9e;
+    font-size: 25px;
+    text-shadow: 0 1px 3px rgba(113, 59, 145, 0.2);
+}
+
+.divisoria::before,
+.divisoria::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #a66cbd,
+        #854b9e
+    );
+    border-radius: 10px;
+}
+
+.divisoria .coracao {
+    font-size: 32px;
+    color: #c34f91;
+    font-weight: bold;
+}
+
+/* SEÇÃO DAS CARTINHAS */
+.secao-cartinhas {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 650px;
+    margin: 45px auto;
+    text-align: center;
+}
+
+.secao-cartinhas h2 {
+    color: #713b91;
+    font-family: 'Sriracha', cursive;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.subtitulo-cartinhas {
+    color: #79558d;
+    font-family: 'Raleway', sans-serif;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* GRADE DOS ENVELOPES */
+.grade-cartinhas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 460px;
+    margin: auto;
+}
+
+/* BOTÕES */
+.envelope {
+    border: 2px solid #d8b3e7;
+    border-radius: 16px;
+    padding: 18px 5px;
+    background: rgba(255, 255, 255, 0.65);
+    color: #713b91;
+    cursor: pointer;
+    font-family: 'Raleway', sans-serif;
+    box-shadow: 0 4px 10px rgba(113, 59, 145, 0.12);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.envelope span {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 7px;
+}
+
+.envelope small {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.envelope:hover {
+    background: #fff0fa;
+    transform: translateY(-4px);
+}
+
+.envelope:active {
+    transform: scale(0.96);
+}
+
+/* CARTA ABERTA */
+.carta-aberta {
+    max-width: 430px;
+    margin: 30px auto 0;
+    padding: 28px 23px;
+    border: 2px solid #d9b6e8;
+    border-radius: 18px;
+    background: rgba(255, 248, 253, 0.95);
+    box-shadow: 0 8px 22px rgba(113, 59, 145, 0.15);
+    color: #654078;
+    animation: abrirCarta 0.35s ease;
+}
+
+.carta-aberta[hidden] {
+    display: none;
+}
+
+.decoracao-carta {
+    color: #c45d9b;
+    font-size: 35px;
+}
+
+.carta-aberta h3 {
+    color: #854b9e;
+    font-family: 'Sriracha', cursive;
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.carta-aberta p {
+    font-family: 'Raleway', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* BOTÃO DE FECHAR */
+.fechar-carta {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #b783ce;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.fechar-carta:hover {
+    background: #925bab;
+}
+
+/* ANIMAÇÃO DA CARTA */
+@keyframes abrirCarta {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CELULARES */
+@media (max-width: 400px) {
+    .grade-cartinhas {
+        gap: 9px;
+    }
+
+    .envelope {
+        padding: 14px 3px;
+    }
+
+    .envelope span {
+        font-size: 32px;
+    }
+}
